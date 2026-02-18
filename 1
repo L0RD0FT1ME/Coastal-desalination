@@ -1,0 +1,22 @@
+def energy_optimization_loop():
+    recovered = read_energy_recovery_kw()     # turbine output
+    system_load = read_system_load_kw()       # pumps + controls
+    surplus = recovered - system_load
+
+    if surplus > 0:
+        export_to_grid(surplus)               # feed Smart Grid
+    tune_pressure_for_max_efficiency()        # optimize RO + turbine
+
+def desalination_control(read_ec):
+    while True:
+        if not safe_to_operate():
+            shutdown_system()
+            continue
+
+        energy_optimization_loop()
+
+        if read_ec() > POTABLE_EC_THRESHOLD:
+            increase_pressure()
+            run_desalination_cycle()
+        else:
+            return "Water potable"
